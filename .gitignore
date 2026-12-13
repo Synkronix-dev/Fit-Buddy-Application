@@ -121,3 +121,10 @@ app.*.symbols
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
+
+# --- FitBuddy ---
+# Apps should commit pubspec.lock (the template above ignores *.lock)
+!pubspec.lock
+# Secrets: API keys live here, never commit
+env.json
+.env
