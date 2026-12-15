@@ -1,7 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/env.dart';
+import '../../../core/router/app_router.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((_) => AuthRepository());
 
@@ -67,4 +70,12 @@ class AuthRepository {
     if (!Env.isConfigured) return;
     await _auth.signOut();
   }
+}
+
+/// Log out button handler shared by screens. With Supabase the router
+/// redirect moves to login on sign out; in dev mode there is no session,
+/// so go there directly.
+Future<void> logOut(BuildContext context, WidgetRef ref) async {
+  await ref.read(authRepositoryProvider).signOut();
+  if (!Env.isConfigured && context.mounted) context.go(Routes.login);
 }

@@ -15,8 +15,7 @@ class ProfileScreen extends ConsumerWidget {
           IconButton(
             tooltip: 'Log out',
             icon: const Icon(Icons.logout),
-            // Router redirect moves to the login page once signed out.
-            onPressed: () => ref.read(authRepositoryProvider).signOut(),
+            onPressed: () => logOut(context, ref),
           ),
         ],
       );
