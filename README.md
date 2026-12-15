@@ -23,7 +23,12 @@ FitBuddy – แอปหาเพื่อนเล่นกีฬา จับ
 1. สร้างโปรเจคที่ [supabase.com](https://supabase.com) แล้วเปิด SQL Editor รันไฟล์ `supabase/migrations/0001_init.sql`
 2. คัดลอก `env.example.json` เป็น `env.json` แล้วใส่ URL กับ anon key
    (`env.json` อยู่ใน `.gitignore` แล้ว ห้าม commit)
-3. รันแอปด้วย
+3. ตั้งค่าอีเมลลืมรหัสผ่าน: Authentication → Email Templates → **Reset Password**
+   ใส่ `{{ .Token }}` ลงในเนื้อหาอีเมล (แอปให้ผู้ใช้กรอกรหัส 6 หลัก แทนการกดลิงก์)
+4. รันแอปด้วย
    ```bash
    flutter run --dart-define-from-file=env.json
    ```
+
+ลำดับการเข้าใช้: Sign up → (ยืนยันอีเมล ถ้าเปิดไว้) → หน้าคำถามแรกเข้า (กีฬา ระดับ ตำแหน่ง)
+→ หน้าหลัก ผู้ใช้ที่ตอบคำถามแล้วจะมี `onboarded: true` ใน user metadata

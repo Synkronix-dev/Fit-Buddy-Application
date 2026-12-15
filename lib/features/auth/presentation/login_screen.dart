@@ -75,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () {}, // forgot password: week 2
+                onPressed: () => context.push(Routes.forgotPassword),
                 child: const Text('ลืมรหัสผ่าน?'),
               ),
             ),
