@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/models/sport.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../shared/widgets/select_tile.dart';
 import '../../auth/data/auth_repository.dart';
 import '../data/user_sports_repository.dart';
 
@@ -136,7 +137,7 @@ class _SportPicker extends StatelessWidget {
         for (final s in Sport.values)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: _SelectTile(
+            child: SelectTile(
               selected: selected.contains(s),
               onTap: () => onToggle(s),
               child: Row(
@@ -184,7 +185,7 @@ class _SportDetails extends StatelessWidget {
         for (final e in skillLevels.entries)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: _SelectTile(
+            child: SelectTile(
               selected: answer.level == e.key,
               onTap: () {
                 answer.level = e.key;
@@ -217,34 +218,6 @@ class _SportDetails extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _SelectTile extends StatelessWidget {
-  const _SelectTile(
-      {required this.selected, required this.onTap, required this.child});
-
-  final bool selected;
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.lime : AppColors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.black),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: child,
-        ),
-      ),
     );
   }
 }

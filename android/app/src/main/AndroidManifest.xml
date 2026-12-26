@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed in release builds too: Supabase and map tiles -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="fit_buddy"
         android:name="${applicationName}"

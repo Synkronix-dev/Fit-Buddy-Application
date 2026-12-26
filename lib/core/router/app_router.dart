@@ -12,6 +12,9 @@ import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/chat/presentation/chat_list_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/map/presentation/map_screen.dart';
+import '../../features/matching/presentation/match_details_screen.dart';
+import '../../features/matching/presentation/match_request_screen.dart';
+import '../../features/matching/presentation/select_court_screen.dart';
 import '../../features/matching/presentation/select_sport_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/points/presentation/redeem_screen.dart';
@@ -19,6 +22,9 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/trade/presentation/trade_screen.dart';
 import '../../shared/widgets/main_shell.dart';
 import '../config/env.dart';
+import '../models/court.dart';
+import '../models/match_request.dart';
+import '../models/sport.dart';
 
 class Routes {
   static const login = '/login';
@@ -31,7 +37,14 @@ class Routes {
   static const trade = '/trade';
   static const profile = '/profile';
   static const sports = '/home/sports';
+  /// Pass the saved MatchRequest as `extra`.
+  static const matchRequest = '/home/sports/request';
   static const redeem = '/home/redeem';
+
+  static String selectCourt(Sport s) => '$sports/${s.name}/court';
+
+  /// Pass the chosen Court as `extra`, or nothing for any court.
+  static String matchDetails(Sport s) => '${selectCourt(s)}/details';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -92,6 +105,33 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(
                   path: 'sports',
                   builder: (_, __) => const SelectSportScreen(),
+                  routes: [
+                    GoRoute(
+                      path: 'request',
+                      redirect: (_, state) =>
+                          state.extra is MatchRequest ? null : Routes.sports,
+                      builder: (_, state) => MatchRequestScreen(
+                          request: state.extra! as MatchRequest),
+                    ),
+                    GoRoute(
+                      path: ':sport/court',
+                      redirect: (_, state) =>
+                          _sport(state) == null ? Routes.sports : null,
+                      builder: (_, state) => SelectCourtScreen(
+                        sport: _sport(state)!,
+                        initialCourt: _court(state),
+                      ),
+                      routes: [
+                        GoRoute(
+                          path: 'details',
+                          builder: (_, state) => MatchDetailsScreen(
+                            sport: _sport(state)!,
+                            court: _court(state),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
                 GoRoute(
                   path: 'redeem',
@@ -114,6 +154,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+Sport? _sport(GoRouterState state) =>
+    Sport.values.asNameMap()[state.pathParameters['sport']];
+
+Court? _court(GoRouterState state) =>
+    state.extra is Court ? state.extra! as Court : null;
 
 /// Re-runs the router redirect whenever the user logs in or out.
 class _AuthRefresh extends ChangeNotifier {
